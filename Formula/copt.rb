@@ -1,9 +1,9 @@
 class Copt < Formula
   desc "Cardinal Optimizer - mathematical optimization solver"
   homepage "https://github.com/COPT-Public/COPT-Release"
-  url "https://pub.shanshu.ai/download/copt/8.0.3/osx64/CardinalOptimizer-8.0.3-universal_mac.tar.gz"
-  # version "8.0.3"
-  sha256 "f340bfde55a7e9e17cbe8be5e8699936eab4232f8565404f92237f47f58bbca5"
+  url "https://pub.shanshu.ai/download/copt/9.0.1/osx64/CardinalOptimizer-9.0.1-universal_mac.tar.gz"
+  # version "9.0.1"
+  sha256 "eb50e51d786a33ea5f328d6104d84321c385abb4ae2678bf9b7edc8cb889e082"
 
   def install
     # The tarball extracts directly to the build directory
