@@ -10,7 +10,7 @@ class Mosek < Formula
   def install
     # Extract and install mosek
     prefix.install Dir["*"]
-    system Formula["python@3.14"].opt_bin/"python3",
+    system formula_opt_bin("python@3.14")/"python3.14",
       prefix/"11.2/tools/platform/osxaarch64/bin/install.py"
 
     # Link mosek bin directory to homebrew bin directory
