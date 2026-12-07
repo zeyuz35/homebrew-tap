@@ -1,9 +1,9 @@
 class Mosek < Formula
   desc "Mosek optimization software"
   homepage "https://www.mosek.com/"
-  url "https://download.mosek.com/stable/11.2.2/mosektoolsosxaarch64.tar.bz2"
-  version "11.2.2"
-  sha256 "8aa38b87eda3463088611072986874275187586204940e269fa276a466e31ac8"
+  url "https://download.mosek.com/stable/11.2.9/mosektoolsosxaarch64.tar.bz2"
+  version "11.2.9"
+  sha256 "6513b7c047a3cba1417fe5b2ee72facb0a424ea8fddea50b419d394d3dc872d4"
   license ""
   depends_on "python@3.14" => :build
 
