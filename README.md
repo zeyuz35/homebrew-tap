@@ -25,7 +25,7 @@ Further integration with other programming languages will require other packages
 
 Python: 
 ```python
-# copt - requires Python 3.13
+# copt - supports Python 3.8-3.14
 uv pip install coptpy
 # mosek
 uv pip install mosek
@@ -35,8 +35,8 @@ R (no support for COPT yet):
 ```r
 # Rmosek (DO NOT use the "official" Rmosek meta-package on CRAN!)
 
-# Replace with the mosek version, currently 11.1
-MSK_VER <- 11.1
+# Replace with the mosek version, currently 11.2
+MSK_VER <- 11.2
 BREW_PREFIX <- system("brew --prefix", intern = TRUE)
 install.packages(
   pkgs = "Rmosek",
