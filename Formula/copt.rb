@@ -23,8 +23,9 @@ class Copt < Formula
     # Create symlinks for binaries to Homebrew's bin directory
     bin.install_symlink Dir[libexec/"bin/*"]
 
-    # Create symlinks for libraries to Homebrew's lib directory
-    Dir[libexec/"lib/*"].each do |lib_file|
+    # Create symlinks for shared libraries to Homebrew's lib directory
+    # (copt.jar and the Python modules stay in libexec)
+    Dir[libexec/"lib/*.dylib"].each do |lib_file|
       lib.install_symlink lib_file
     end
 
