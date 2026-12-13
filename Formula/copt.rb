@@ -60,4 +60,8 @@ class Copt < Formula
         https://guide.coap.online/copt/en-doc/index.html
     EOS
   end
+
+  test do
+    assert_path_exists bin/"copt_cmd"
+  end
 end
