@@ -5,11 +5,13 @@ class Copt < Formula
   # version "9.0.1"
   sha256 "eb50e51d786a33ea5f328d6104d84321c385abb4ae2678bf9b7edc8cb889e082"
 
+  depends_on :macos
+
   def install
     # The tarball extracts directly to the build directory
     # Install all contents to libexec
     prefix_dir = buildpath.children.first
-    
+
     if prefix_dir.directory?
       # If tarball contains a single directory, install its contents
       libexec.install Dir[prefix_dir/"*"]
@@ -17,15 +19,16 @@ class Copt < Formula
       # If tarball extracts files directly, install them
       libexec.install Dir["*"]
     end
-    
+
     # Create symlinks for binaries to Homebrew's bin directory
     bin.install_symlink Dir[libexec/"bin/*"]
-    
-    # Create symlinks for libraries to Homebrew's lib directory
-    Dir[libexec/"lib/*"].each do |lib_file|
+
+    # Create symlinks for shared libraries to Homebrew's lib directory
+    # (copt.jar and the Python modules stay in libexec)
+    Dir[libexec/"lib/*.dylib"].each do |lib_file|
       lib.install_symlink lib_file
     end
-    
+
     # Create symlinks for include files if they exist
     if (libexec/"include").exist?
       Dir[libexec/"include/*"].each do |include_file|
@@ -57,5 +60,9 @@ class Copt < Formula
       For more information, visit:
         https://guide.coap.online/copt/en-doc/index.html
     EOS
+  end
+
+  test do
+    assert_path_exists bin/"copt_cmd"
   end
 end
